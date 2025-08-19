@@ -1,0 +1,159 @@
+.menu-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: rgb(30, 30, 30);
+  padding: 20px;
+  touch-action: none;
+}
+
+.menu-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  max-width: 500px;
+  width: 100%;
+}
+
+.game-title {
+  font-size: clamp(3rem, 8vw, 5rem);
+  font-weight: 900;
+  color: white;
+  text-align: center;
+  margin: 0;
+  text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  letter-spacing: -2px;
+}
+
+.difficulty-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.section-title {
+  font-size: 1.5rem;
+  color: white;
+  margin: 0;
+  font-weight: 600;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.difficulty-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 400px;
+}
+
+.difficulty-btn {
+  background: rgb(35, 35, 35);
+  border: 2px solid;
+  border-radius: 15px;
+  padding: 1.2rem;
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  touch-action: manipulation;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Individual button colors */
+.difficulty-btn[data-difficulty="easy"] {
+  border-color: #4ade80;
+  background: linear-gradient(135deg, rgb(35, 35, 35) 0%, rgb(30, 45, 30) 100%);
+}
+
+.difficulty-btn[data-difficulty="medium"] {
+  border-color: #fbbf24;
+  background: linear-gradient(135deg, rgb(35, 35, 35) 0%, rgb(45, 40, 30) 100%);
+}
+
+.difficulty-btn[data-difficulty="hard"] {
+  border-color: #ef4444;
+  background: linear-gradient(135deg, rgb(35, 35, 35) 0%, rgb(45, 30, 30) 100%);
+}
+
+.difficulty-btn[data-difficulty="expert"] {
+  border-color: #a855f7;
+  background: linear-gradient(135deg, rgb(35, 35, 35) 0%, rgb(40, 30, 45) 100%);
+}
+
+/* Hover effects */
+.difficulty-btn[data-difficulty="easy"]:hover {
+  box-shadow: 0 0 20px rgba(74, 222, 128, 0.4);
+  transform: scale(1.05);
+  border-color: #22c55e;
+}
+
+.difficulty-btn[data-difficulty="medium"]:hover {
+  box-shadow: 0 0 20px rgba(251, 191, 36, 0.4);
+  transform: scale(1.05);
+  border-color: #f59e0b;
+}
+
+.difficulty-btn[data-difficulty="hard"]:hover {
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.4);
+  transform: scale(1.05);
+  border-color: #dc2626;
+}
+
+.difficulty-btn[data-difficulty="expert"]:hover {
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
+  transform: scale(1.05);
+  border-color: #9333ea;
+}
+
+.btn-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.btn-label {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.btn-description {
+  font-size: 0.85rem;
+  opacity: 0.8;
+  font-weight: 400;
+}
+
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  .menu-container {
+    padding: 15px;
+  }
+  
+  .difficulty-buttons {
+    gap: 1.2rem;
+    max-width: 350px;
+  }
+  
+  .difficulty-btn {
+    padding: 1rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* Touch device optimizations */
+@media (pointer: coarse) {
+  .difficulty-btn {
+    min-height: 80px; /* Ensure adequate touch target size */
+    min-width: 80px;
+  }
+}
